@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الشبكات من الصفر إلى الاحتراف</title>
+<meta name="claude:search" content="دورة عربية تفاعلية لتعلّم شبكات الحاسوب من الصفر إلى الاحتراف. الدرس الأول رسم متحرك تتنقل بين خطواته يتتبع رحلة حزمة بيانات من جهازك إلى خادم موقع، مع اختبار قصير وخريطة بسبعة مستويات. تصميم بسيط بألوان زرقاء وحزمة صفراء، يشبه الشروحات البصرية التفاعلية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f7;--ink:#0f2233;--mute:#55697a;--line:#cbd9e4;--panel:#fff;--acc:#2457ff;--pk:#ffb000;--ok:#0b8a5d;--bad:#c93a32;--c-eth:#7a4dff;--c-ip:#2457ff;--c-tcp:#0a8f8f;--c-app:#c98200;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1620;--ink:#e6eef5;--mute:#92a6b6;--line:#243746;--panel:#112331;--acc:#6f93ff;--pk:#ffbe2e;--ok:#3fd09b;--bad:#ff7b72;--c-eth:#a08aff;--c-ip:#6f93ff;--c-tcp:#3cc7c7;--c-app:#ffbe2e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1620;--ink:#e6eef5;--mute:#92a6b6;--line:#243746;--panel:#112331;--acc:#6f93ff;--pk:#ffbe2e;--ok:#3fd09b;--bad:#ff7b72;--c-eth:#a08aff;--c-ip:#6f93ff;--c-tcp:#3cc7c7;--c-app:#ffbe2e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.9;font-size:17px}
+main{max-width:860px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.35;margin:0 0 8px;font-weight:700}
+h2{font-size:1.35rem;margin:40px 0 8px}
+.lead{color:var(--mute);margin:0 0 22px;max-width:60ch}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 12px 20px}
+svg{width:100%;height:auto;display:block;direction:ltr}
+.ln{stroke:var(--line);stroke-width:3;stroke-dasharray:6 6}
+.node rect{fill:var(--panel);stroke:var(--line);stroke-width:2;transition:stroke .3s,fill .3s}
+.node.on rect{stroke:var(--acc);fill:color-mix(in srgb,var(--acc) 12%,var(--panel))}
+.node text{fill:var(--ink);text-anchor:middle;font-family:inherit}
+.node .em{font-size:24px}.node .lb{font-size:12px;font-weight:500}
+#pk{transition:transform .9s cubic-bezier(.6,.05,.25,1)}
+#pk rect{fill:var(--pk);stroke:var(--ink);stroke-width:1.5}
+.info{padding:6px 10px 0}
+.cnt{color:var(--mute);font-size:.9rem;margin:6px 0 0}
+#st{font-size:1.2rem;margin:2px 0 4px;font-weight:700}
+#sd{margin:0;min-height:5.8em;max-width:62ch}
+.layers{margin:10px 0 14px;font-size:.85rem}
+.L{border:2px solid var(--c);border-radius:10px;padding:6px 8px;background:color-mix(in srgb,var(--c) 9%,transparent);transition:padding .4s,border-color .4s,background .4s}
+.L>span{display:block;color:var(--c);font-weight:500;line-height:1.5;margin-bottom:4px}
+.L.off{border-color:transparent;padding:0;background:none}
+.L.off>span{display:none}
+.eth{--c:var(--c-eth)}.ip{--c:var(--c-ip)}.tcp{--c:var(--c-tcp)}.app{--c:var(--c-app)}
+.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.btn{border:1.5px solid var(--acc);background:var(--acc);color:#fff;border-radius:10px;padding:8px 20px;font-weight:500}
+.btn.alt{background:transparent;color:var(--acc)}
+.btn:disabled{opacity:.4;cursor:default}
+:root[data-theme="dark"] .btn:not(.alt){color:#0b1620}
+.dots{display:flex;gap:6px;margin-inline-start:auto}
+.dots button{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--acc);background:transparent;padding:0}
+.dots button.cur{background:var(--acc)}
+button:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+.q p{margin:0 0 8px;font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:4px 14px}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.opts button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.ex{margin:8px 0 0;color:var(--mute);font-size:.92rem}
+#score{font-weight:700}
+ol.road{list-style:none;margin:0;padding:0;border-inline-start:3px solid var(--line)}
+ol.road li{padding:6px 16px;position:relative;color:var(--mute)}
+ol.road li b{color:var(--ink);font-weight:700}
+ol.road li.now{border-inline-start:3px solid var(--acc);margin-inline-start:-3px}
+ol.road li.now span{color:var(--acc);font-weight:500}
+@media (prefers-reduced-motion:reduce){#pk,.L,.node rect{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>الشبكات من الصفر إلى الاحتراف</h1>
+<p class="lead">تابع حزمة بيانات واحدة وهي تسافر من جهازك إلى موقع على الإنترنت. اضغط التالي لتنتقل بين الخطوات.</p>
+
+<section class="stage" aria-label="رحلة الحزمة">
+<svg viewBox="0 0 800 290" role="img" aria-label="رسم يوضح رحلة الحزمة من الجهاز إلى الخادم">
+<line class="ln" x1="700" y1="190" x2="540" y2="190"/><line class="ln" x1="540" y1="190" x2="330" y2="190"/><line class="ln" x1="330" y1="190" x2="110" y2="190"/><line class="ln" x1="700" y1="190" x2="420" y2="90"/>
+<g class="node" id="n0" transform="translate(700 190)"><rect x="-46" y="-34" width="92" height="68" rx="12"/><text class="em" y="-4">💻</text><text class="lb" y="24">جهازك</text></g>
+<g class="node" id="n1" transform="translate(420 90)"><rect x="-46" y="-34" width="92" height="68" rx="12"/><text class="em" y="-4">📖</text><text class="lb" y="24">خادم DNS</text></g>
+<g class="node" id="n2" transform="translate(540 190)"><rect x="-46" y="-34" width="92" height="68" rx="12"/><text class="em" y="-4">📶</text><text class="lb" y="24">الراوتر</text></g>
+<g class="node" id="n3" transform="translate(330 190)"><rect x="-46" y="-34" width="92" height="68" rx="12"/><text class="em" y="-4">🌐</text><text class="lb" y="24">الإنترنت</text></g>
+<g class="node" id="n4" transform="translate(110 190)"><rect x="-46" y="-34" width="92" height="68" rx="12"/><text class="em" y="-4">🖥️</text><text class="lb" y="24">الخادم</text></g>
+<g id="pk" style="transform:translate(700px,140px)"><rect x="-13" y="-9" width="26" height="18" rx="4"/></g>
+</svg>
+<div class="info">
+<p class="cnt" id="cnt"></p>
+<h3 id="st"></h3>
+<p id="sd" aria-live="polite"></p>
+<div class="layers" aria-label="طبقات الحزمة">
+<div class="L eth" id="Leth"><span>إطار Ethernet: عناوين MAC</span>
+<div class="L ip" id="Lip"><span>ترويسة IP: عنوان المصدر والوجهة</span>
+<div class="L tcp" id="Ltcp"><span>ترويسة TCP: المنفذ وترتيب القطع</span>
+<div class="L app"><span>بيانات HTTP: طلب الصفحة</span></div></div></div></div>
+</div>
+<div class="ctl"><button class="btn alt" id="prev">السابق</button><button class="btn" id="next">التالي</button><div class="dots" id="dots"></div></div>
+</div>
+</section>
+
+<h2>اختبر نفسك</h2>
+<div id="quiz"></div>
+<p id="score"></p>
+
+<h2>خريطة الدورة</h2>
+<ol class="road">
+<li class="now"><b>١. الأساسيات</b> <span>متاح الآن: رحلة الحزمة</span></li>
+<li><b>٢. النماذج والبروتوكولات</b> OSI وTCP/IP والتغليف</li>
+<li><b>٣. العناوين</b> IPv4 وIPv6 وSubnetting وMAC وARP</li>
+<li><b>٤. النقل والتطبيقات</b> TCP وUDP والمنافذ وDNS وDHCP وHTTPS</li>
+<li><b>٥. التوجيه والتبديل</b> VLAN وOSPF وBGP وNAT</li>
+<li><b>٦. الأمان</b> الجدار الناري وVPN وTLS والهجمات</li>
+<li><b>٧. الاحتراف</b> تصميم الشبكات والمراقبة والسحابة وCCNA</li>
+</ol>
+</main>
+<script>
+const S=[
+{n:'n0',p:[700,140],l:[],t:'تبدأ الرحلة من جهازك',d:'تكتب عنوان الموقع وتضغط Enter. المتصفح يصنع طلب HTTP، وهو رسالة تقول للخادم: أريد الصفحة الرئيسية.'},
+{n:'n1',p:[420,40],l:[],t:'نسأل DNS عن العنوان',d:'الأجهزة لا تفهم الأسماء، لذلك يسأل جهازك خادم DNS عن عنوان IP للموقع. الأمر يشبه البحث عن رقم هاتف باسم صاحبه.'},
+{n:'n0',p:[700,140],l:['eth','ip','tcp'],t:'التغليف: تُلفّ البيانات بطبقات',d:'يضيف TCP رقم المنفذ وترتيب القطع، ويضيف IP عنوان المصدر والوجهة، ويضيف Ethernet عنوان MAC للجار التالي. تخيّلها طرداً داخل صناديق.'},
+{n:'n2',p:[540,140],l:['eth','ip','tcp'],t:'الراوتر هو بوابتك إلى الخارج',d:'يقرأ الراوتر عنوان IP الوجهة فيعرف أنها خارج شبكتك المحلية. يبدّل إطار Ethernet، ويستبدل عنوانك الخاص بعنوان الشبكة العام (NAT).'},
+{n:'n3',p:[330,140],l:['eth','ip','tcp'],t:'عبر الإنترنت من راوتر إلى راوتر',d:'تمر الحزمة بعدة راوترات، وكل واحد يقرأ ترويسة IP ويرسلها إلى القفزة التالية (Hop). يتغير إطار Ethernet في كل قفزة ويبقى عنوان IP كما هو.'},
+{n:'n4',p:[110,140],l:[],t:'الخادم يفك التغليف',d:'يزيل الخادم إطار Ethernet ثم IP ثم TCP، فيبقى طلب HTTP الأصلي. بعدها يجهّز الصفحة المطلوبة.'},
+{n:'n0',p:[700,140],l:[],t:'الرد يعود بالطريقة نفسها',d:'يغلّف الخادم الصفحة ويعيدها في الاتجاه المعاكس. جهازك يفك الطبقات ويعرض لك الموقع، وكل ذلك في أجزاء من الثانية.'}];
+const $=id=>document.getElementById(id);let i=0;
+const dots=$('dots');
+S.forEach((_,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','الخطوة '+(k+1));b.onclick=()=>go(k);dots.appendChild(b)});
+function go(n){i=Math.max(0,Math.min(S.length-1,n));const s=S[i];
+$('pk').style.transform='translate('+s.p[0]+'px,'+s.p[1]+'px)';
+document.querySelectorAll('.node').forEach(e=>e.classList.toggle('on',e.id===s.n));
+['eth','ip','tcp'].forEach(k=>$('L'+k).classList.toggle('off',!s.l.includes(k)));
+$('st').textContent=s.t;$('sd').textContent=s.d;$('cnt').textContent='الخطوة '+(i+1)+' من '+S.length;
+[...dots.children].forEach((b,k)=>b.classList.toggle('cur',k===i));
+$('prev').disabled=i===0;$('next').textContent=i===S.length-1?'أعد الرحلة':'التالي'}
+$('prev').onclick=()=>go(i-1);
+$('next').onclick=()=>go(i===S.length-1?0:i+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('next').click();if(e.key==='ArrowRight')go(i-1)});
+go(0);
+const Q=[
+{q:'أي بروتوكول يحوّل اسم الموقع إلى عنوان IP؟',o:['DHCP','DNS','ARP'],a:1,e:'DNS هو دفتر الهواتف: يحوّل الاسم إلى رقم.'},
+{q:'ما الذي يتغير في كل قفزة بين الراوترات؟',o:['بيانات HTTP','عنوان IP للوجهة','إطار Ethernet'],a:2,e:'عنوان MAC يخص الجار التالي فقط، لذلك يتبدل في كل قفزة، أما IP الوجهة فيبقى ثابتاً.'},
+{q:'ماذا يفعل الخادم أولاً عند استقبال الحزمة؟',o:['يقرأ طلب HTTP مباشرة','يزيل إطار Ethernet','يزيل ترويسة TCP'],a:1,e:'فك التغليف يتم من الخارج إلى الداخل، عكس ترتيب التغليف.'}];
+let done=0,score=0;
+Q.forEach(x=>{const d=document.createElement('div');d.className='q';
+d.innerHTML='<p>'+x.q+'</p><div class="opts"></div><p class="ex" hidden></p>';
+const box=d.querySelector('.opts');let ans=false;
+x.o.forEach((t,k)=>{const b=document.createElement('button');b.textContent=t;
+b.onclick=()=>{if(ans)return;ans=true;done++;if(k===x.a)score++;
+[...box.children].forEach((c,m)=>{c.classList.toggle('ok',m===x.a);c.classList.toggle('no',m===k&&k!==x.a)});
+const ex=d.querySelector('.ex');ex.hidden=false;ex.textContent=(k===x.a?'صحيح. ':'ليست الإجابة الصحيحة. ')+x.e;
+if(done===Q.length)$('score').textContent='نتيجتك: '+score+' من '+Q.length};
+box.appendChild(b)});
+$('quiz').appendChild(d)});
+</script>
+</body>
+</html>
